@@ -1,26 +1,189 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-primary: #DBCE9A;
+  --color-secondary: #181C1C;
+  --color-accent: #0A4D12;
+  --color-c4: #F09E2B;
+  --color-c5: #331B06;
+
+  --animate-logo-spin: logo-spin 5s ease infinite, logo-rotate 2s linear infinite;
+  --animate-logo-letter: logo-letter 5s ease infinite;
+  --animate-link: link 2s infinite;
+  --animate-image-desktop: image-desktop 20s linear infinite;
+  --animate-image-mobile: image-mobile 20s linear infinite;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@keyframes link {
+  0%, 50% {
+    opacity: 0.8;
+  }
+  100% {
+    opacity: 1;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+
+@keyframes image-desktop {
+  0%, 100% {
+    object-position: 50% 30%;
+  }
+  50% {
+    object-position: 50% 70%;
+  }
 }
+
+@keyframes image-mobile {
+  0%, 100% {
+    object-position: left;
+  }
+  50% {
+    object-position: right;
+  }
+}
+
+@keyframes logo-spin {
+  0%    { opacity: 1; translate: 0 0;    animation-timing-function: ease-out; }
+  8%    { translate: 0 -14px;            animation-timing-function: ease-in; }
+  16%   { translate: 0 0;                animation-timing-function: ease-out; }
+  24%   { translate: 0 -12px;            animation-timing-function: ease-in; }
+  32%   { translate: 0 0;                animation-timing-function: ease-out; }
+  38%   { translate: 0 -7px;             animation-timing-function: ease-in; }
+  39.9% { opacity: 1; translate: 0 0; }
+  40%, 100% { opacity: 0; translate: 0 0; }
+}
+
+@keyframes logo-rotate {
+  0%   { rotate: 0deg; }
+  100% { rotate: 1440deg; }
+}
+
+@keyframes logo-letter {
+  0%, 39%  { opacity: 0; }
+  40%, 100% { opacity: 1; }
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.draw-line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw 2.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+
+h1, p, span, video {
+  @apply pointer-events-none select-none;
+}
+
+h1 {
+  @apply text-2xl md:text-5xl;
+}
+
+p {
+  @apply md:text-3xl xl:text-xl;
+}
+
+.bg-noise-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.4' numOctaves='6' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23noiseFilter)' opacity='0.15'/%3E%3C/svg%3E");
+  background-size: cover;
+  opacity: 0.3;
+  mix-blend-mode: soft-light;
+}
+
+.x-spacing {
+  @apply px-5 md:px-15 xl:px-25;
+}
+
+.shadow {
+  @apply shadow-[0px_0px_3px_1px_gray];
+}
+
+.button {
+  @apply bg-linear-to-r from-accent via-green-700 to-accent w-full md:w-2/3 xl:w-1/4 px-3 py-2 text-primary border-2 border-primary
+  font-bold rounded-2xl text-2xl md:text-4xl xl:text-xl shadow-[0px_0px_20px_1px_#dddcc5] cursor-pointer 
+  hover:from-green-700 hover:via-green-500 hover:to-green-700 text-shadow-xs text-shadow-white hover:text-shadow-lg hover:shadow-[0px_0px_20px_10px_#dddcc5] active:scale-95 transition duration-200
+}
+
+
+.link {
+  @apply cursor-pointer hover:text-c4 transition duration-200 text-shadow-lg text-shadow-accent;
+}
+
+
+
+
+
+
+
+
+/* blob-эффект */
+.goo-field {
+  filter: url(#goo);
+}
+
+.blob {
+  position: absolute;
+  border-radius: 9999px;
+  will-change: transform;
+}
+
+.blob:nth-child(1) { animation: drift-1 11s ease-in-out infinite alternate; }
+.blob:nth-child(2) { animation: drift-2 9s  ease-in-out infinite alternate; }
+.blob:nth-child(3) { animation: drift-3 14s ease-in-out infinite alternate; }
+.blob:nth-child(4) { animation: drift-4 8s  ease-in-out infinite alternate; }
+.blob:nth-child(5) { animation: drift-5 12s ease-in-out infinite alternate; }
+
+@keyframes drift-1 {
+  from { transform: translate(0, 0) scale(1); }
+  to   { transform: translate(220px, 120px) scale(1.15); }
+}
+@keyframes drift-2 {
+  from { transform: translate(0, 0); }
+  to   { transform: translate(-180px, -90px) scale(0.85); }
+}
+@keyframes drift-3 {
+  from { transform: translate(0, 0) scale(1); }
+  to   { transform: translate(-260px, 140px) scale(0.9); }
+}
+@keyframes drift-4 {
+  from { transform: translate(0, 0); }
+  to   { transform: translate(-320px, -160px) scale(1.3); }
+}
+@keyframes drift-5 {
+  from { transform: translate(0, 0) scale(0.9); }
+  to   { transform: translate(180px, -130px) scale(1.1); }
+}
+
+
+/* smoke-эффект */
+.puff {
+  will-change: transform;
+}
+
+.puff-1 { animation: drift-a 46s ease-in-out infinite alternate; }
+.puff-2 { animation: drift-b 58s ease-in-out infinite alternate; }
+.puff-3 { animation: drift-c 39s ease-in-out infinite alternate; }
+.puff-4 { animation: drift-d 51s ease-in-out infinite alternate; }
+
+@keyframes drift-a {
+  from { transform: translate(-60px, 10px); }
+  to   { transform: translate(90px, -25px); }
+}
+@keyframes drift-b {
+  from { transform: translate(40px, 0); }
+  to   { transform: translate(-110px, -30px); }
+}
+@keyframes drift-c {
+  from { transform: translate(-30px, -15px); }
+  to   { transform: translate(70px, 20px); }
+}
+@keyframes drift-d {
+  from { transform: translate(25px, 20px); }
+  to   { transform: translate(-55px, -18px); }
+}
+
